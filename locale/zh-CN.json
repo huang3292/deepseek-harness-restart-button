@@ -1,0 +1,11 @@
+{
+  "dsh-restart-button": {
+    "title": "一键重启",
+    "ariaLabel": "重启 DeepSeek Harness",
+    "reloadTitle": "刷新页面",
+    "reloadAriaLabel": "刷新当前页面",
+    "restartTitle": "重启进程",
+    "restartAriaLabel": "重启 DeepSeek Harness 进程",
+    "restartFailed": "进程重启失败"
+  }
+}

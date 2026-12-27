@@ -1,0 +1,4 @@
+- insert:
+    - id: deepseek-harness-restart
+      name: '@local/deepseek-harness-restart'
+      config: {}
