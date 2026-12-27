@@ -107,10 +107,17 @@ window.__ModuleLoader__.load({
           // 避免按钮永久 loading（正常重启会在 ~500ms 内返回 202）。
           var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
           var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
-          var res = await fetch('/dsh-market/restart', {
+          // Host half (index.js) registers this endpoint via webServer.
+          // It spawns dsh-restart.ps1 as a detached child process to perform
+          // a true process-level restart. This works in Desktop mode where
+          // dshmarket's allowRestart is forced to false.
+          var restartUrl = '/api/local/deepseek-harness-restart/restart';
+          try { restartUrl = new URL('api/local/deepseek-harness-restart/restart', document.baseURI).pathname } catch (e) {}
+          var res = await fetch(restartUrl, {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: '{}',
+            credentials: 'same-origin',
             signal: ctrl ? ctrl.signal : undefined,
           });
           if (timer) clearTimeout(timer);
@@ -129,7 +136,7 @@ window.__ModuleLoader__.load({
         onClick: handleRestart,
         disabled: loading,
         'aria-label': '重启 DeepSeek Harness 进程',
-        title: failed ? '进程重启失败（需启用 dshmarket 插件后重试）' : '重启进程',
+        title: failed ? '进程重启失败（请确认 host 半身已加载并重试）' : '重启进程',
         style: buttonStyle(loading, failed),
       }, loading ? spinnerIcon() : powerIcon());
     }
